@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>首頁</title>
+</head>
+<body>
+<h1>歡迎使用, <span th:text="${email}"></span></h1>
+
+<ul>
+    <li><a th:href="@{/employee}">員工系統</a></li>
+    <li><a th:href="@{/accounting}">會計系統</a></li>
+    <li><a th:href="@{/report}">報表</a></li>
+</ul>
+
+<form th:action="@{/api/user/logout}" method="post" style="margin-top: 20px;">
+    <button type="submit">登出</button>
+</form>
+
+</body>
+</html>
