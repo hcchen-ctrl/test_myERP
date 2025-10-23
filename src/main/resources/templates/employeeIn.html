@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>員工系統</title>
+</head>
+<body>
+
+<h1>員工系統</h1>
+<ul>
+    <!-- ✅ 路徑要加上完整前綴 -->
+    <li><a th:href="@{/api/user/em/employeeSee}">查看員工資料</a></li>
+    <li><a th:href="@{/api/user/em/employee}">返回員工系統主頁</a></li>
+
+</ul>
+
+<!--錯誤訊息-->
+<div th:if="${errorMessage}" style="color: brown ;font-weight:bold ">
+<p th:text="${errorMessage}"></p>
+</div>
+
+<!--新增成功-->
+<div th:if="${successMessage}" style="color:blue ;font-weight:bold ">
+    <p th:text="${successMessage}"></p>
+</div>
+
+<!--鍵入員工資料-->
+<form th:object="${employeeInfo}" th:action="@{/api/user/em/employeeIn}" method="post">
+    <div>
+        <label for="email">Email (帳號):</label>
+        <input type="email" id="email" th:field="*{email}" />
+    </div>
+    <div>
+        <label for="employeeName">員工姓名:</label>
+        <input type="text" id="employeeName" th:field="*{employeeName}" />
+    </div>
+    <div>
+        <label for="employeeNumber">員工號碼:</label>
+        <input type="text" id="employeeNumber" th:field="*{employeeNumber}" />
+    </div>
+    <div>
+        <label for="birthday">員工生日:</label>
+        <input type="date" id="birthday" th:field="*{birthday}" />
+    </div>
+    <div>
+        <label for="entryDay">員工入職日:</label>
+        <input type="date" id="entryDay" th:field="*{entryDay}" />
+    </div>
+    <div>
+        <label for="outDay">員工離職日:</label>
+        <input type="date" id="outDay" th:field="*{outDay}" />
+    </div>
+    <div>
+        <label for="mouthPay">員工薪資:</label>
+        <input type="text" id="mouthPay" th:field="*{mouthPay}" />
+    </div>
+
+    <div>
+        <button type="submit" >新增資料</button>
+    </div>
+</form>
+
+
+
+<!-- ✅ 登出按鈕 -->
+<form th:action="@{/api/user/logout}" method="post">
+    <button type="submit">登出</button>
+</form>
+
+</body>
+</html>

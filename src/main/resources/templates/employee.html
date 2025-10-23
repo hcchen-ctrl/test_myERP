@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>員工系統</title>
+</head>
+<body>
+
+<h1>員工系統</h1>
+<ul>
+    <!-- ✅ 路徑要加上完整前綴 -->
+    <li><a th:href="@{/api/user/em/employeeIn}">新增員工資料</a></li>
+    <li><a th:href="@{/api/user/em/employeeSee}">查看員工資料</a></li>
+    <li><a th:href="@{/api/user/home}">回主頁</a></li>
+
+</ul>
+
+<!-- ✅ 登出按鈕 -->
+<form th:action="@{/api/user/logout}" method="post">
+    <button type="submit">登出</button>
+</form>
+
+</body>
+</html>
